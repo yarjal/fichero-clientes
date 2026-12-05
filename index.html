@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-<title>Super Encebollados Luigi — Fichero de Clientes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Super Encebollados Luigi — Facturación</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,28 +13,29 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="mascotaChef" viewBox="0 0 120 132">
-        <path d="M30 46c-11 0-19-9-19-19 0-10 8-19 18-19 2-9 10-16 21-16s19 7 21 16c10 0 18 9 18 19 0 10-8 19-19 19z" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="3"/>
-        <rect x="32" y="42" width="56" height="12" rx="4" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="3"/>
-        <rect x="34" y="52" width="52" height="5" fill="var(--verde)"/>
-        <circle cx="60" cy="76" r="28" fill="#e7b489" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M30 46c-11 0-19-9-19-19 0-10 8-19 18-19 2-9 10-16 21-16s19 7 21 16c10 0 18 9 18 19 0 10-8 19-19 19z" fill="#f7f3e8" stroke="#26221c" stroke-width="3"/>
+        <rect x="32" y="42" width="56" height="12" rx="4" fill="#f7f3e8" stroke="#26221c" stroke-width="3"/>
+        <rect x="34" y="52" width="52" height="5" fill="#2f7d4a"/>
+        <circle cx="60" cy="76" r="28" fill="#e7b489" stroke="#26221c" stroke-width="3"/>
         <ellipse cx="46" cy="80" rx="5" ry="3.5" fill="#d99a70" opacity="0.6"/>
         <ellipse cx="74" cy="80" rx="5" ry="3.5" fill="#d99a70" opacity="0.6"/>
-        <circle cx="50" cy="70" r="2.6" fill="var(--ink)"/>
-        <circle cx="70" cy="70" r="2.6" fill="var(--ink)"/>
-        <path d="M44 63c3-2.5 8-2.5 11 0" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <path d="M65 63c3-2.5 8-2.5 11 0" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <path d="M60 71v7" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M38 86c4 7 13 9 22 9s18-2 22-9c-4 5-10 6-14 4.5 2 4.5 0.5 9-2.5 11-1.5-4.5-3.5-8-5.5-8s-4 3.5-5.5 8c-3-2-4.5-6.5-2.5-11-4 1.5-10 0.5-14-4.5z" fill="var(--ink)"/>
-        <path d="M38 104c6 6 15 9 22 9s16-3 22-9l-5 18c-5 3.5-12 5-17 5s-12-1.5-17-5z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2.5"/>
+        <circle cx="50" cy="70" r="2.6" fill="#26221c"/>
+        <circle cx="70" cy="70" r="2.6" fill="#26221c"/>
+        <path d="M44 63c3-2.5 8-2.5 11 0" stroke="#26221c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M65 63c3-2.5 8-2.5 11 0" stroke="#26221c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M60 71v7" stroke="#26221c" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M38 86c4 7 13 9 22 9s18-2 22-9c-4 5-10 6-14 4.5 2 4.5 0.5 9-2.5 11-1.5-4.5-3.5-8-5.5-8s-4 3.5-5.5 8c-3-2-4.5-6.5-2.5-11-4 1.5-10 0.5-14-4.5z" fill="#26221c"/>
+        <path d="M38 104c6 6 15 9 22 9s16-3 22-9l-5 18c-5 3.5-12 5-17 5s-12-1.5-17-5z" fill="#d1382a" stroke="#26221c" stroke-width="2.5"/>
       </symbol>
     </defs>
   </svg>
 
+  <!-- ================= ACCESO ================= -->
   <section id="pantallaAcceso" class="pantalla-acceso">
     <form id="formAcceso" class="tarjeta-acceso">
-      <svg class="mascota mascota-login" viewBox="0 0 120 132"><use href="#mascotaChef"/></svg>
+      <svg class="mascota-login" viewBox="0 0 120 132"><use href="#mascotaChef"/></svg>
       <h1>Super Encebollados Luigi</h1>
-      <p class="cabecera-sub">Ingresa tu clave de acceso</p>
+      <p class="sub">Facturación electrónica</p>
       <div class="campo">
         <label for="correoAcceso">Correo</label>
         <input type="email" id="correoAcceso" required autocomplete="username" />
@@ -43,123 +44,328 @@
         <label for="claveAcceso">Contraseña</label>
         <input type="password" id="claveAcceso" required autocomplete="current-password" />
       </div>
-      <button type="submit" class="boton boton-primario">Entrar</button>
-      <p class="mensaje-formulario" id="mensajeAcceso" role="status"></p>
+      <button type="submit" class="boton primario ancho">Ingresar</button>
+      <p class="mensaje" id="mensajeAcceso" role="status"></p>
     </form>
   </section>
 
-  <div id="appPrincipal" hidden>
+  <!-- ================= APP ================= -->
+  <div id="appPrincipal" class="app" hidden>
+    <div class="capa-movil" id="capaMovil"></div>
 
-  <header class="cabecera">
-    <div class="cabecera-marca cabecera-marca-logo">
-      <svg class="mascota mascota-cabecera" viewBox="0 0 120 132"><use href="#mascotaChef"/></svg>
-      <div>
-        <h1>Super Encebollados Luigi</h1>
-        <p class="cabecera-sub">Fichero de clientes</p>
-      </div>
-    </div>
-    <div class="cabecera-estado" id="estadoConexion">
-      <span class="punto"></span>
-      <span class="texto">Conectando…</span>
-    </div>
-    <button type="button" id="botonSalir" class="boton boton-fantasma">Salir</button>
-  </header>
-
-  <main class="contenedor">
-
-    <section class="panel-formulario" aria-labelledby="tituloFormulario">
-      <div class="etiqueta-gaveta">
-        <span id="tituloFormulario">Nueva ficha</span>
-        <span class="numero-gaveta" id="modoFormulario">— Registrar cliente</span>
-      </div>
-
-      <form id="formCliente" class="ficha" novalidate>
-        <input type="hidden" id="clienteId" />
-
-        <div class="campo">
-          <label for="nombreCompleto">Nombre y apellido / Razón social</label>
-          <input type="text" id="nombreCompleto" name="nombreCompleto" required placeholder="Ej. María Fernanda Zambrano" />
+    <aside class="barra-lateral" id="barraLateral">
+      <div class="marca">
+        <svg class="mascota-mini" viewBox="0 0 120 132"><use href="#mascotaChef"/></svg>
+        <div>
+          <strong>Encebollados Luigi</strong>
+          <span id="marcaRuc">Facturación</span>
         </div>
+      </div>
+      <div class="ambiente" id="indicadorAmbiente">AMBIENTE: PRUEBAS</div>
 
-        <div class="fila">
-          <div class="campo campo-corto">
-            <label for="tipoIdentificacion">Tipo</label>
-            <select id="tipoIdentificacion" name="tipoIdentificacion">
-              <option value="RUC">RUC</option>
-              <option value="Cédula">Cédula</option>
-              <option value="Pasaporte">Pasaporte</option>
-            </select>
+      <nav class="menu" id="menu">
+        <a href="#/inicio" data-ruta="inicio"><span class="ico">▦</span>Inicio</a>
+        <p class="grupo">Comprobantes</p>
+        <a href="#/facturas" data-ruta="facturas"><span class="ico">🧾</span>Facturas</a>
+        <a href="#/nueva" data-ruta="nueva"><span class="ico">＋</span>Nueva factura</a>
+        <a href="#/hoy" data-ruta="hoy"><span class="ico">☀</span>Atención de hoy</a>
+        <p class="grupo">Reportes</p>
+        <a href="#/reportes" data-ruta="reportes"><span class="ico">📊</span>Ventas</a>
+        <p class="grupo">Configuración</p>
+        <a href="#/clientes" data-ruta="clientes"><span class="ico">👤</span>Clientes</a>
+        <a href="#/productos" data-ruta="productos"><span class="ico">🍲</span>Productos</a>
+        <a href="#/emisor" data-ruta="emisor"><span class="ico">⚙</span>Datos del emisor</a>
+      </nav>
+
+      <div class="usuario">
+        <span id="correoUsuario"></span>
+        <button type="button" id="botonSalir" class="boton fantasma claro">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <div class="principal">
+      <header class="barra-superior">
+        <button type="button" class="hamburguesa" id="botonMenu" aria-label="Abrir menú">☰</button>
+        <h1 id="tituloPagina">Inicio</h1>
+        <div class="conexion" id="estadoConexion"><span class="punto"></span><span class="texto">Conectando…</span></div>
+      </header>
+
+      <main class="contenido">
+
+        <!-- INICIO -->
+        <section class="pagina" data-pagina="inicio">
+          <div class="aviso" id="avisoEmisor" hidden>
+            Primero completa los <a href="#/emisor">datos del emisor</a> (RUC, razón social, dirección) para poder facturar.
           </div>
-          <div class="campo campo-larga">
-            <label for="identificacion">Número</label>
-            <input type="text" id="identificacion" name="identificacion" required placeholder="Ej. 0801234567001" inputmode="numeric" />
+          <div class="tarjetas-kpi">
+            <div class="kpi"><span>Ventas de hoy</span><strong id="kpiHoy">$0.00</strong><small id="kpiHoyN">0 facturas</small></div>
+            <div class="kpi"><span>Ventas del mes</span><strong id="kpiMes">$0.00</strong><small id="kpiMesN">0 facturas</small></div>
+            <div class="kpi"><span>IVA del mes</span><strong id="kpiIva">$0.00</strong><small>por declarar</small></div>
+            <div class="kpi"><span>Clientes</span><strong id="kpiClientes">0</strong><small>registrados</small></div>
           </div>
-        </div>
-
-        <div class="campo">
-          <label for="direccion">Dirección</label>
-          <input type="text" id="direccion" name="direccion" required placeholder="Ej. Av. Bolívar y Sucre, Esmeraldas" />
-        </div>
-
-        <div class="fila">
-          <div class="campo">
-            <label for="telefono">Teléfono</label>
-            <input type="tel" id="telefono" name="telefono" required placeholder="Ej. 0991234567" />
+          <div class="panel">
+            <div class="panel-cabecera">
+              <h2>Últimas facturas</h2>
+              <a class="boton primario" href="#/nueva">＋ Nueva factura</a>
+            </div>
+            <div class="tabla-envoltura"><table class="tabla" id="tablaUltimas"></table></div>
           </div>
-          <div class="campo">
-            <label for="ciudad">Ciudad</label>
-            <input type="text" id="ciudad" name="ciudad" placeholder="Ej. Esmeraldas" />
+        </section>
+
+        <!-- FACTURAS -->
+        <section class="pagina" data-pagina="facturas">
+          <div class="panel">
+            <div class="panel-cabecera">
+              <h2>Facturas</h2>
+              <a class="boton primario" href="#/nueva">＋ Nueva factura</a>
+            </div>
+            <div class="filtros">
+              <div class="campo"><label>Estado</label>
+                <select id="filtroEstado">
+                  <option value="">Todos</option>
+                  <option>CREADA</option><option>FIRMADA</option><option>ENVIADA</option>
+                  <option>AUTORIZADO</option><option>RECHAZADO</option><option>ANULADA</option>
+                </select>
+              </div>
+              <div class="campo"><label>Desde</label><input type="date" id="filtroDesde" /></div>
+              <div class="campo"><label>Hasta</label><input type="date" id="filtroHasta" /></div>
+              <div class="campo crece"><label>Buscar</label><input type="search" id="filtroTexto" placeholder="Número, cliente o identificación" /></div>
+            </div>
+            <p class="resumen-filtro" id="resumenFacturas"></p>
+            <div class="tabla-envoltura"><table class="tabla" id="tablaFacturas"></table></div>
           </div>
-        </div>
+        </section>
 
-        <div class="campo">
-          <label for="correo">Correo electrónico <span class="opcional">(opcional)</span></label>
-          <input type="email" id="correo" name="correo" placeholder="Ej. cliente@correo.com" />
-        </div>
+        <!-- NUEVA FACTURA -->
+        <section class="pagina" data-pagina="nueva">
+          <form id="formFactura" class="factura-editor" novalidate>
+            <div class="panel">
+              <div class="panel-cabecera">
+                <h2>Cliente</h2>
+                <span class="numero-factura" id="numeroPrevio">001-001-#########</span>
+              </div>
+              <div class="fila-campos">
+                <div class="campo crece">
+                  <label for="buscarCliente">Buscar cliente</label>
+                  <input type="search" id="buscarCliente" list="listaClientesDatalist" placeholder="Nombre o identificación…" autocomplete="off" />
+                  <datalist id="listaClientesDatalist"></datalist>
+                </div>
+                <button type="button" class="boton" id="botonConsumidorFinal">Consumidor final</button>
+                <a class="boton fantasma" href="#/clientes">＋ Cliente nuevo</a>
+              </div>
+              <div class="cliente-elegido" id="clienteElegido"><p class="vacio">Ningún cliente elegido.</p></div>
+            </div>
 
-        <div class="acciones-ficha">
-          <button type="submit" class="boton boton-primario" id="botonGuardar">Guardar ficha</button>
-          <button type="button" class="boton boton-fantasma" id="botonCancelar" hidden>Cancelar edición</button>
-        </div>
+            <div class="panel">
+              <div class="panel-cabecera"><h2>Productos</h2></div>
+              <div class="fila-campos">
+                <div class="campo crece">
+                  <label for="buscarProducto">Agregar producto</label>
+                  <input type="search" id="buscarProducto" list="listaProductosDatalist" placeholder="Escribe y elige un producto…" autocomplete="off" />
+                  <datalist id="listaProductosDatalist"></datalist>
+                </div>
+                <button type="button" class="boton" id="botonLineaLibre">＋ Línea libre</button>
+              </div>
+              <div class="tabla-envoltura">
+                <table class="tabla tabla-items">
+                  <thead><tr><th>Descripción</th><th>Cant.</th><th>P. unit. (sin IVA)</th><th>Desc. $</th><th>IVA</th><th class="der">Subtotal</th><th></th></tr></thead>
+                  <tbody id="itemsFactura"></tbody>
+                </table>
+              </div>
+            </div>
 
-        <p class="mensaje-formulario" id="mensajeFormulario" role="status"></p>
-      </form>
-    </section>
+            <div class="columnas">
+              <div class="panel">
+                <div class="panel-cabecera"><h2>Pago</h2></div>
+                <div class="campo">
+                  <label for="fechaFactura">Fecha de emisión</label>
+                  <input type="date" id="fechaFactura" required />
+                </div>
+                <div class="campo">
+                  <label for="formaPago">Forma de pago</label>
+                  <select id="formaPago"></select>
+                </div>
+                <div class="campo">
+                  <label for="observacion">Observación <span class="opcional">(opcional)</span></label>
+                  <input type="text" id="observacion" maxlength="300" />
+                </div>
+              </div>
+              <div class="panel totales">
+                <div class="panel-cabecera"><h2>Totales</h2></div>
+                <dl id="totalesFactura"></dl>
+                <button type="submit" class="boton primario ancho grande" id="botonEmitir">Guardar factura</button>
+                <p class="mensaje" id="mensajeFactura" role="status"></p>
+              </div>
+            </div>
+          </form>
+        </section>
 
-    <section class="panel-listado" aria-labelledby="tituloListado">
-      <div class="etiqueta-gaveta">
-        <span id="tituloListado">Fichero</span>
-        <span class="numero-gaveta" id="contadorClientes">0 clientes</span>
-      </div>
+        <!-- HOY -->
+        <section class="pagina" data-pagina="hoy">
+          <div class="panel">
+            <div class="panel-cabecera">
+              <h2>Atención de hoy <small id="fechaHoy"></small></h2>
+              <strong id="totalHoy">Total del día: $0.00</strong>
+            </div>
+            <p class="nota">Agrega clientes desde <a href="#/clientes">Clientes</a> con el botón “+ Hoy”. Esta lista se reinicia cada día.</p>
+            <div id="listaHoy" class="lista-hoy"></div>
+          </div>
+        </section>
 
-      <div class="buscador">
-        <input type="search" id="buscador" placeholder="Buscar por nombre, RUC, teléfono o ciudad…" />
-      </div>
+        <!-- REPORTES -->
+        <section class="pagina" data-pagina="reportes">
+          <div class="panel">
+            <div class="panel-cabecera"><h2>Reporte de ventas</h2></div>
+            <div class="filtros">
+              <div class="campo"><label>Desde</label><input type="date" id="repDesde" /></div>
+              <div class="campo"><label>Hasta</label><input type="date" id="repHasta" /></div>
+              <button type="button" class="boton primario" id="botonReporte">Generar</button>
+              <button type="button" class="boton" id="botonCsv" disabled>Descargar Excel (CSV)</button>
+            </div>
+            <div class="tarjetas-kpi" id="kpiReporte"></div>
+          </div>
+          <div class="columnas">
+            <div class="panel">
+              <div class="panel-cabecera"><h2>Ventas por día</h2></div>
+              <div id="graficoDias" class="grafico"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-cabecera"><h2>Productos más vendidos</h2></div>
+              <div class="tabla-envoltura"><table class="tabla" id="tablaTop"></table></div>
+            </div>
+          </div>
+        </section>
 
-      <div id="listadoClientes" class="listado-clientes" aria-live="polite">
-        <p class="vacio" id="mensajeVacio">Cargando fichero…</p>
-      </div>
-    </section>
+        <!-- CLIENTES -->
+        <section class="pagina" data-pagina="clientes">
+          <div class="columnas columnas-form">
+            <div class="panel">
+              <div class="panel-cabecera"><h2 id="tituloFormCliente">Nuevo cliente</h2></div>
+              <form id="formCliente" novalidate>
+                <input type="hidden" id="clienteId" />
+                <div class="campo">
+                  <label for="nombreCompleto">Nombre y apellido / Razón social</label>
+                  <input type="text" id="nombreCompleto" required />
+                </div>
+                <div class="fila-campos">
+                  <div class="campo">
+                    <label for="tipoIdentificacion">Tipo</label>
+                    <select id="tipoIdentificacion">
+                      <option>Cédula</option><option>RUC</option><option>Pasaporte</option><option>Exterior</option>
+                    </select>
+                  </div>
+                  <div class="campo crece">
+                    <label for="identificacion">Número</label>
+                    <input type="text" id="identificacion" required inputmode="numeric" />
+                  </div>
+                </div>
+                <div class="campo"><label for="direccion">Dirección</label><input type="text" id="direccion" required /></div>
+                <div class="fila-campos">
+                  <div class="campo crece"><label for="telefono">Teléfono</label><input type="tel" id="telefono" /></div>
+                  <div class="campo crece"><label for="ciudad">Ciudad</label><input type="text" id="ciudad" /></div>
+                </div>
+                <div class="campo"><label for="correo">Correo <span class="opcional">(para enviarle la factura)</span></label><input type="email" id="correo" /></div>
+                <div class="acciones">
+                  <button type="submit" class="boton primario" id="botonGuardarCliente">Guardar cliente</button>
+                  <button type="button" class="boton fantasma" id="botonCancelarCliente" hidden>Cancelar</button>
+                </div>
+                <p class="mensaje" id="mensajeCliente" role="status"></p>
+              </form>
+            </div>
+            <div class="panel">
+              <div class="panel-cabecera"><h2>Clientes <small id="contadorClientes"></small></h2></div>
+              <div class="campo"><input type="search" id="buscadorClientes" placeholder="Buscar por nombre, identificación, teléfono o ciudad…" /></div>
+              <div class="tabla-envoltura"><table class="tabla" id="tablaClientes"></table></div>
+            </div>
+          </div>
+        </section>
 
-  </main>
+        <!-- PRODUCTOS -->
+        <section class="pagina" data-pagina="productos">
+          <div class="columnas columnas-form">
+            <div class="panel">
+              <div class="panel-cabecera"><h2 id="tituloFormProducto">Nuevo producto</h2></div>
+              <form id="formProducto" novalidate>
+                <input type="hidden" id="productoId" />
+                <div class="fila-campos">
+                  <div class="campo"><label for="codigoProducto">Código</label><input type="text" id="codigoProducto" maxlength="25" placeholder="ENC-01" /></div>
+                  <div class="campo crece"><label for="nombreProducto">Descripción</label><input type="text" id="nombreProducto" required placeholder="Encebollado grande" /></div>
+                </div>
+                <div class="fila-campos">
+                  <div class="campo crece"><label for="pvpProducto">Precio al público (con IVA) $</label><input type="number" id="pvpProducto" min="0" step="0.01" required /></div>
+                  <div class="campo crece"><label for="ivaProducto">IVA</label><select id="ivaProducto"></select></div>
+                </div>
+                <p class="nota" id="precioBaseProducto"></p>
+                <div class="acciones">
+                  <button type="submit" class="boton primario" id="botonGuardarProducto">Guardar producto</button>
+                  <button type="button" class="boton fantasma" id="botonCancelarProducto" hidden>Cancelar</button>
+                </div>
+                <p class="mensaje" id="mensajeProducto" role="status"></p>
+              </form>
+            </div>
+            <div class="panel">
+              <div class="panel-cabecera"><h2>Productos <small id="contadorProductos"></small></h2></div>
+              <div class="tabla-envoltura"><table class="tabla" id="tablaProductos"></table></div>
+            </div>
+          </div>
+        </section>
 
-  <section class="panel-hoy" aria-labelledby="tituloHoy">
-    <div class="etiqueta-gaveta">
-      <span id="tituloHoy">Facturados de hoy</span>
-      <span class="numero-gaveta" id="fechaHoy"></span>
+        <!-- EMISOR -->
+        <section class="pagina" data-pagina="emisor">
+          <form id="formEmisor" class="panel" novalidate>
+            <div class="panel-cabecera"><h2>Datos del emisor</h2></div>
+            <p class="nota">Estos datos salen en cada factura y deben ser iguales a los de tu RUC en el SRI.</p>
+            <div class="fila-campos">
+              <div class="campo crece"><label for="emRuc">RUC</label><input type="text" id="emRuc" maxlength="13" inputmode="numeric" required /></div>
+              <div class="campo crece"><label for="emRazon">Razón social (como en el RUC)</label><input type="text" id="emRazon" required /></div>
+            </div>
+            <div class="fila-campos">
+              <div class="campo crece"><label for="emComercial">Nombre comercial</label><input type="text" id="emComercial" placeholder="Super Encebollados Luigi" /></div>
+              <div class="campo crece"><label for="emMatriz">Dirección matriz</label><input type="text" id="emMatriz" required /></div>
+            </div>
+            <div class="fila-campos">
+              <div class="campo crece"><label for="emDirEstab">Dirección del establecimiento</label><input type="text" id="emDirEstab" /></div>
+              <div class="campo"><label for="emEstab">Establecimiento</label><input type="text" id="emEstab" maxlength="3" value="001" /></div>
+              <div class="campo"><label for="emPto">Punto de emisión</label><input type="text" id="emPto" maxlength="3" value="001" /></div>
+            </div>
+            <div class="fila-campos">
+              <div class="campo"><label for="emContab">Obligado a llevar contabilidad</label>
+                <select id="emContab"><option>NO</option><option>SI</option></select></div>
+              <div class="campo crece"><label for="emRimpe">Régimen</label>
+                <select id="emRimpe">
+                  <option value="">General</option>
+                  <option value="emprendedor">RIMPE Emprendedor</option>
+                  <option value="popular">RIMPE Negocio Popular</option>
+                </select></div>
+              <div class="campo"><label for="emEspecial">Contrib. especial N.º</label><input type="text" id="emEspecial" /></div>
+            </div>
+            <div class="fila-campos">
+              <div class="campo crece"><label for="emAmbiente">Ambiente</label>
+                <select id="emAmbiente">
+                  <option value="1">Pruebas (no válido para el SRI todavía)</option>
+                  <option value="2">Producción</option>
+                </select></div>
+              <div class="campo crece"><label for="emSecuencial">Siguiente número de factura</label><input type="number" id="emSecuencial" min="1" step="1" /></div>
+            </div>
+            <div class="acciones"><button type="submit" class="boton primario">Guardar datos</button></div>
+            <p class="mensaje" id="mensajeEmisor" role="status"></p>
+          </form>
+        </section>
+
+      </main>
     </div>
-    <p class="nota-hoy">Esta lista se reinicia cada día — solo muestra lo agregado hoy.</p>
-    <p class="total-hoy" id="totalHoy">Total del día: $0.00</p>
-    <div id="listaHoy" class="listado-hoy" aria-live="polite">
-      <p class="vacio">Aún no has agregado clientes a la lista de hoy.</p>
-    </div>
-  </section>
-
-  <footer class="pie">
-    <p>Los datos se guardan directamente en tu proyecto de Firebase.</p>
-  </footer>
-
   </div>
+
+  <!-- ================= VER FACTURA ================= -->
+  <dialog id="dialogoFactura" class="dialogo">
+    <div class="dialogo-barra no-imprimir">
+      <button type="button" class="boton" id="botonImprimir">🖨 Imprimir</button>
+      <button type="button" class="boton" id="botonXml">⬇ Descargar XML</button>
+      <button type="button" class="boton peligro" id="botonAnular">Anular</button>
+      <button type="button" class="boton fantasma" id="botonCerrarDialogo">Cerrar</button>
+    </div>
+    <div id="ride" class="ride"></div>
+  </dialog>
 
   <script type="module" src="app.js"></script>
 </body>
