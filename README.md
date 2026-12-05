@@ -1,66 +1,38 @@
-# Fichero de Clientes — Datos para Factura (versión Firebase, sin instalar nada)
+# Super Encebollados Luigi — Facturación
 
-Página web para registrar y consultar los datos de tus clientes (nombre, RUC/cédula,
-dirección, teléfono, correo, ciudad) que necesitas para hacer una factura. Los datos
-se guardan en Firestore (la base de datos de Firebase), y la página se conecta
-directamente desde el navegador — no hace falta instalar Java, Node, ni ningún programa.
+Página web para facturar desde la computadora o la tablet. Usa Firebase (Firestore + Authentication) y se publica en GitHub Pages. No hay que instalar nada.
 
-## Cómo funciona
+## Qué tiene
 
-- `index.html` — la página (formulario + listado de clientes)
-- `style.css` — el diseño visual
-- `app.js` — la lógica que guarda/lee/edita/borra clientes en Firestore
-- `firebase-config.js` — aquí pegas las claves de TU proyecto de Firebase
+- **Inicio:** ventas de hoy y del mes, IVA del mes y últimas facturas.
+- **Facturas:** lista con filtros por estado, fechas y búsqueda. Desde "Ver" puedes imprimir la factura (RIDE), descargar el XML o anularla.
+- **Nueva factura:** cliente o consumidor final (máximo $50), productos, descuentos, IVA 15% / 5% / 0%, forma de pago y numeración automática `001-001-000000001`.
+- **Atención de hoy:** la lista diaria de siempre, ahora con un botón **Facturar**.
+- **Reporte de ventas:** totales por rango de fechas, ventas por día, productos más vendidos y descarga en CSV (se abre en Excel).
+- **Clientes**, **Productos** (precio al público con IVA) y **Datos del emisor** (RUC, razón social, RIMPE, ambiente).
 
-## Paso 1 — Crear el proyecto en Firebase
+Cada factura guarda su **clave de acceso de 49 dígitos** y su **XML en el formato del SRI (versión 1.1.0)**.
 
-1. Ve a https://console.firebase.google.com con tu cuenta de Google.
-2. Clic en "Agregar proyecto" (o "Add project").
-3. Dale un nombre, por ejemplo `fichero-clientes`, y sigue los pasos (puedes
-   desactivar Google Analytics, no lo necesitas para esto).
+## Archivos
 
-## Paso 2 — Activar Firestore (la base de datos)
+- `index.html`: las pantallas
+- `style.css`: el diseño
+- `app.js`: la lógica con Firebase
+- `sri.js`: las reglas del SRI (clave de acceso, cálculo del IVA y XML)
+- `firebase-config.js`: las claves de tu proyecto de Firebase
+- `reglas-firestore.txt`: las reglas de seguridad que se pegan en Firebase
 
-1. En el menú izquierdo, entra a "Compilación" → "Firestore Database".
-2. Clic en "Crear base de datos".
-3. Elige el modo **"Iniciar en modo de prueba"** (test mode) — así puedes leer y
-   escribir sin configurar seguridad avanzada todavía.
-4. Elige la ubicación del servidor más cercana (por ejemplo, una región de EE.UU.
-   o Sudamérica, la que te sugiera por defecto está bien).
+## Antes de usarla
 
-## Paso 3 — Registrar tu página web dentro del proyecto
+1. En Firebase, entra a **Firestore Database → Reglas**, pega el contenido de `reglas-firestore.txt` y dale a **Publicar**.
+2. En la app, entra a **Datos del emisor** y llena tus datos tal como aparecen en tu RUC.
 
-1. En la página principal del proyecto (ícono de casita), busca el ícono `</>`
-   ("agregar app web") y haz clic.
-2. Ponle un apodo, por ejemplo `fichero-web` (no necesitas marcar "Firebase Hosting").
-3. Firebase te va a mostrar un bloque de código con `firebaseConfig = { apiKey: ..., ... }`.
-   **Copia esos valores completos.**
+## Estado de las facturas
 
-## Paso 4 — Pegar tu configuración
+Por ahora cada factura queda en estado **CREADA**: se guarda, se imprime y genera su XML, pero **todavía no se envía al SRI**. Mientras el ambiente esté en **Pruebas**, las facturas no tienen valor tributario.
 
-Abre el archivo `firebase-config.js` de este proyecto y reemplaza los valores de
-ejemplo por los tuyos, tal como te los mostró Firebase.
+Para la siguiente etapa (firmar y enviar al SRI y recibir la autorización) se necesita:
 
-## Paso 5 — Publicarla para poder usarla desde cualquier dispositivo
-
-Como es una página estática (sin servidor), la forma más fácil sin instalar nada es
-subirla a GitHub Pages, directamente desde el navegador:
-
-1. Crea una cuenta gratis en https://github.com si no tienes.
-2. Clic en "New repository", nómbralo por ejemplo `fichero-clientes`, y créalo
-   como público.
-3. Dentro del repositorio, usa el botón "Add file" → "Upload files", y arrastra
-   los 4 archivos de esta carpeta (`index.html`, `style.css`, `app.js`,
-   `firebase-config.js`). Confirma con "Commit changes".
-4. Ve a la pestaña "Settings" del repositorio → sección "Pages" (menú izquierdo).
-5. En "Branch", elige `main` y guarda.
-6. GitHub te va a dar una dirección como `https://tu-usuario.github.io/fichero-clientes/`.
-   Esa es tu página, accesible desde cualquier computadora o tablet con internet.
-
-## Nota sobre seguridad
-
-El "modo de prueba" de Firestore permite que cualquiera con el link pueda leer y
-escribir datos durante 30 días, luego se bloquea solo. Para uso personal está bien
-para empezar, pero si vas a compartir el link ampliamente, dime y te ayudo a
-configurar reglas de seguridad más estrictas (por ejemplo, pedir una contraseña
-simple antes de guardar datos).
+- una **firma electrónica** en archivo `.p12`, a nombre del dueño del RUC;
+- tener activada la **facturación electrónica** en SRI en Línea, primero en ambiente de pruebas;
+- un servidor pequeño (Firebase Cloud Functions) que firme el XML y lo envíe al SRI, porque el navegador no puede conectarse directo al SRI.
